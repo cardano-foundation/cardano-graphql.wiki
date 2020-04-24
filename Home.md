@@ -2,6 +2,7 @@ The data returned by this API is sourced from a PostgreSQL database produced by 
 
 # User Guides
 - [Using Docker](https://github.com/input-output-hk/cardano-graphql/wiki/Docker)
+- [Configuration](https://github.com/input-output-hk/cardano-graphql/wiki/Configuration)
 - [Client Libraries](https://github.com/input-output-hk/cardano-graphql/wiki/Client-Libraries)
 - [Interacting With The API](https://github.com/input-output-hk/cardano-graphql/wiki/Interacting-With-The-API)
 - [In Production](https://github.com/input-output-hk/cardano-graphql/wiki/In-Production)
