@@ -31,7 +31,9 @@ docker-compose stop
 
 ## Stop and remove containers, networks, images, and volumes
 :warning: Only do this if you need to re-sync from genesis, or wish to wipe all state from the host.
-`docker-compose down -v`
+```
+docker-compose down -v
+```
 
 ## Troubleshooting
 If you have a port clash on the host, change the mapping in the [docker-compose](https://github.com/input-output-hk/cardano-graphql/blob/master/docker-compose.yml)
