@@ -7,6 +7,8 @@ The data returned by this API is sourced from a PostgreSQL database produced by 
 - [Interacting With The API](https://github.com/input-output-hk/cardano-graphql/wiki/Interacting-With-The-API)
 - [In Production](https://github.com/input-output-hk/cardano-graphql/wiki/In-Production)
 # Developer Guides
+The project uses the [GitLab Flow](https://docs.gitlab.com/ee/topics/gitlab_flow.html) 
+process, so branch from `master` for all changes.
 - [Building](https://github.com/input-output-hk/cardano-graphql/wiki/Building)
 - [Testing](https://github.com/input-output-hk/cardano-graphql/wiki/Testing)
 # Maintainer Guides
