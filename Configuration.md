@@ -2,7 +2,10 @@
 ### `API_PORT`: Number
 Default: `3100`
 
-## `ENGINE_API_KEY`: String
+### `ALLOWED_ORIGINS`: boolean | string | RegExp | (string | RegExp)[]
+See [CORS](https://github.com/input-output-hk/cardano-graphql/wiki/In-Production#cors) for more info
+
+### `ENGINE_API_KEY`: String
 For use with [Apollo Platform](https://www.apollographql.com/docs/apollo-server/migration-engine/), or other compatible service to receive query traces.
 
 ### `HASURA_URI`: String
