@@ -3,6 +3,12 @@ The API is served over TCP, leveraging the existing infrastructure of HTTP. Grap
 
 Setup up a local stack using [docker-compose](https://github.com/input-output-hk/cardano-graphql/wiki/Docker), or use a public deployment.
 ### Command Line
+[graphqurl](https://github.com/hasura/graphqurl) from the Hasura team is
+
+> curl for GraphQL with autocomplete, subscriptions and GraphiQL. Also a dead-simple universal javascript GraphQL client.
+
+Or just use `curl` with a known query
+
 ```
 ➜  curl -X POST \
 -H "Content-Type: application/json" \
