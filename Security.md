@@ -12,13 +12,11 @@ boolean | string | RegExp | (string | RegExp)[]
 ```
 ALLOWED_ORIGINS=https://my-app.com
 ```
-## Protective measures
-The API currently implements two protective measures to reduce the attack surface. More sophisticated query cost associations can be added as an optimisation at a later date if required.
+## Result Limits
+Query result sets have a `limit` and require pagination using `offset` arguments. A default limit is applied to each query in Hasura metadata.
 
-
-1. Query result sets have a `limit` and require pagination using `offset` arguments. A default limit is applied to each query in Hasura metadata.
-
-2. A configurable node depth limit. `process.env.QUERY_DEPTH_LIMIT=3`
+## Depth Limit
+A configurable node depth limit prevents an highly nested query that would otherwise not be limited. More sophisticated query cost associations can be added as an optimisation at a later date if required.`process.env.QUERY_DEPTH_LIMIT=3`
 
 ``` graphql
 {
@@ -35,3 +33,6 @@ The API currently implements two protective measures to reduce the attack surfac
   }
 }
 ```
+
+## Hasura Allow List
+https://hasura.io/docs/1.0/graphql/manual/deployment/allow-list.html
