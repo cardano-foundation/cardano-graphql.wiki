@@ -1,7 +1,7 @@
 The data returned by this API is sourced from a PostgreSQL database produced by [cardano-db-sync-extended](https://github.com/input-output-hk/cardano-db-sync/tree/master/cardano-db-sync-extended), with runtime query translation and results mapping performed by [Hasura](https://hasura.io/). Cardano GraphQL exposes a domain model and provides addition controls to limit access, prior to delegating the query.
 
 # User Guides
-- [Using Docker](https://github.com/input-output-hk/cardano-graphql/wiki/Docker)
+- [Docker](https://github.com/input-output-hk/cardano-graphql/wiki/Docker)
 - [Configuration](https://github.com/input-output-hk/cardano-graphql/wiki/Configuration)
 - [Client Libraries](https://github.com/input-output-hk/cardano-graphql/wiki/Client-Libraries)
 - [Interacting With The API](https://github.com/input-output-hk/cardano-graphql/wiki/Interacting-With-The-API)
