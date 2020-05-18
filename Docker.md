@@ -14,11 +14,15 @@ As the service dependencies are all defined in their own images, the [docker-com
 docker-compose up -d
 docker-compose logs -f
 ```
-The initial sync will take some time, but then you can freely stop, stop, and rebuild the stack **if you retain the volumes** that persist the node and db state. Once synced, the GraphQL Playground will be fully functional at http://localhost:3100.
+The initial sync will take some time and the `cardano-graphql` service may need to be restarted once complete. After this you can freely stop, stop, and rebuild the stack **if you retain the volumes** that persist the node and db state. Once synced, the GraphQL Playground will be fully functional at http://localhost:3100. 
 
 ## List containers
 ```
-docker-compose ps
+docker-compose ps -a
+```
+If `cardano-graphql` has a state of `Exit 0`:
+```
+docker-compose start cardano-graphql
 ```
 ## Display running processes
 ```
