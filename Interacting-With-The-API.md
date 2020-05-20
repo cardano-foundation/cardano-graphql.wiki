@@ -67,4 +67,4 @@ fetch('/graphql', {
 ```
 
 #### Stateful client 
-A full example application will demonstrate this.
+[Cardano Explorer](https://github.com/input-output-hk/cardano-explorer-app) serves as a working example.
