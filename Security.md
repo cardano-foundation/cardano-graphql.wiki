@@ -33,6 +33,3 @@ A configurable node depth limit prevents an highly nested query that would other
   }
 }
 ```
-
-## Hasura Allow List
-https://hasura.io/docs/1.0/graphql/manual/deployment/allow-list.html
