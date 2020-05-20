@@ -4,7 +4,7 @@
 Exposes the full schema to all clients, enabling tools such as the GraphQL Playground to display the schema as documentation. Not suggested for most production instances, and cannot be used in combination with the operation whitelist.
 
 ### `ALLOWED_ORIGINS`: string | RegExp | (string | RegExp)[]
-See [CORS](https://github.com/input-output-hk/cardano-graphql/wiki/In-Production#cors) for more info
+See [CORS](https://github.com/input-output-hk/cardano-graphql/wiki/Security#cors) for more info
 
 ### `API_PORT`: Number
 Default: `3100`
