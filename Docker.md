@@ -1,7 +1,7 @@
-Docker builds of `cardano-graphql` are available on
-[DockerHub][], built using the root [Dockerfile](https://github.com/input-output-hk/cardano-graphql/blob/master/Dockerfile)
+Docker builds are available on DockerHub:
+* [cardano-graphql](https://hub.docker.com/repository/docker/inputoutput/cardano-graphql): [Dockerfile](https://github.com/input-output-hk/cardano-graphql/blob/master/Dockerfile)
+* [cardano-graphql-hasura](https://hub.docker.com/repository/docker/inputoutput/cardano-graphql-hasura): [Dockerfile](https://github.com/input-output-hk/cardano-graphql/blob/master/hasura/Dockerfile)
 
-[DockerHub]: https://hub.docker.com/repository/docker/inputoutput/cardano-graphql
 
 As the service dependencies are all defined in their own images, the [docker-compose.yml](https://github.com/input-output-hk/cardano-graphql/blob/master/docker-compose.yml) is used to provide a self-documenting starting point for your own deployment. It is advised to check a copy into source control, and configure it further to meet your requirements. The default configuration uses the IOHK-managed mainnet config, however you can pass `NETWORK=testnet` or mount you own config for complete control. 
 
