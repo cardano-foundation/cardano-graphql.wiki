@@ -12,10 +12,10 @@ Or just use `curl` with a known query
 ```
 ➜  curl -X POST \
 -H "Content-Type: application/json" \
--d '{"query": "{ cardano { blockHeight }}"}' \
+-d '{"query": "{ cardano { tip { number } }}"}' \
 http://localhost:3100/graphql  
 
-{"data":{"cardano":{"blockHeight":70205}}}
+{"data":{"cardano":{"tip":{ "number": 70205 }}}}
 
 ```
 
