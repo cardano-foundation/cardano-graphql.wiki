@@ -7,15 +7,14 @@ Setup up a local stack using [docker-compose](https://github.com/input-output-hk
 
 > curl for GraphQL with autocomplete, subscriptions and GraphiQL. Also a dead-simple universal javascript GraphQL client.
 
-Or just use `curl` with a known query
-
-```
-➜  curl -X POST \
+``` console
+curl -X POST \
 -H "Content-Type: application/json" \
--d '{"query": "{ cardano { tip { number } }}"}' \
+-d '{"query": "{ cardano { tip { number slotNo epoch { number } } } }"}' \
 http://localhost:3100/graphql  
-
-{"data":{"cardano":{"tip":{ "number": 70205 }}}}
+```
+``` json
+{ "data": { "cardano": { "tip": { "number": 4391749, "slotNo": 4393973, "epoch": { "number": 203 } } } } }
 
 ```
 
