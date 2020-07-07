@@ -13,6 +13,6 @@ The data returned by this API is sourced from a PostgreSQL database produced by 
 > The project uses the [GitLab Flow](https://docs.gitlab.com/ee/topics/gitlab_flow.html) 
 process, so branch from `master` for all changes.
 
-- [After DB has changed](https://github.com/input-output-hk/cardano-graphql/wiki/After-DB-Has-Changed)
+- [Development](https://github.com/input-output-hk/cardano-graphql/wiki/Development)
 - [Releasing New Versions](https://github.com/input-output-hk/cardano-graphql/wiki/Releasing-New-Versions)
 - [Service Dependency Management](https://github.com/input-output-hk/cardano-graphql/wiki/Service-Dependency-Management)
