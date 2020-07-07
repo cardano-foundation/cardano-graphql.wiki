@@ -11,18 +11,17 @@ As the service dependencies are all defined in their own images, the [docker-com
 
 ## Start in _detached_ mode, then view output from containers
 ```
-docker-compose up -d
-docker-compose logs -f
+docker-compose up -d --build && docker-compose logs -f
 ```
-The initial sync will take some time and the `cardano-graphql` service may need to be restarted once complete. After this you can freely stop, stop, and rebuild the stack **if you retain the volumes** that persist the node and db state. Once synced, the GraphQL Playground will be fully functional at http://localhost:3100. 
+The initial sync will take some time, but the GraphQL Playground will be available at http://localhost:3100 to check on the sync progress using [this query](https://github.com/input-output-hk/cardano-graphql/blob/master/packages/api-cardano-db-hasura/src/example_queries/meta/cardanoDbSyncProgress.graphql). You can freely stop, stop, and rebuild the stack **but retain the volumes under normal circumstances** to persist the node and db state. Once `initialized` the API is considered ready for use. 
 
 ## List containers
 ```
 docker-compose ps -a
 ```
-If `cardano-graphql` has a state of `Exit 0`:
+Show logs from a specific service
 ```
-docker-compose start cardano-graphql
+docker-compose logs -f cardano-graphql
 ```
 ## Display running processes
 ```
@@ -32,9 +31,24 @@ docker-compose top
 ```
 docker-compose stop
 ```
+## Rebuild Cardano DB
+If instructed to rebuild the database, [`@cardano-graphql/cli`](https://github.com/input-output-hk/cardano-graphql/blob/master/packages/cli/README.md) has a command to avoid 
+unnecessarily dropping the `cardano-node` volume, and optionally performing a managed backup that can be rolled back.
+```
+cgql docker rebuild-service
+# Follow instructions, selecting postgres only
+```
+If a backup is not required, and you wish to not use the CLI:
+``` console
+docker-compose stop
+docker volume ls
+# copy the volume ending in *_postgres-data to the clipboard
+docker volume rm [PASTE]
+docker-compose start
+```
 
 ## Stop and remove containers, networks, images, and volumes
-:warning: Only do this if you need to re-sync from genesis, or wish to wipe all state from the host.
+:warning: Only do this if you need to wipe all state from the host.
 ```
 docker-compose down -v
 ```
