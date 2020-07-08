@@ -15,4 +15,3 @@ process, so branch from `master` for all changes.
 
 - [Development](https://github.com/input-output-hk/cardano-graphql/wiki/Development)
 - [Releasing New Versions](https://github.com/input-output-hk/cardano-graphql/wiki/Releasing-New-Versions)
-- [Service Dependency Management](https://github.com/input-output-hk/cardano-graphql/wiki/Service-Dependency-Management)
