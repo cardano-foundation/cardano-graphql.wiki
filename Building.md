@@ -5,7 +5,7 @@ git clone --branch {VERSION_TAG} https://github.com/input-output-hk/cardano-grap
 cd cardano-graphql
 yarn --offline --frozen-lockfile && yarn build
 ```
-Entrypoint at `./packages/server/dist/index.js`
+`HASURA_URI=http://localhost:8080 node ./packages/server/dist/index.js`
 
 # Nix
 ``` console
@@ -15,5 +15,9 @@ nix-build -A cardano-graphql
 Currently the Hasura components are sourced in this repository for convenience.
 ``` console
 nix-build -A graphql-engine
+```
+`/nix/store/{PATH}-graphql-engine-x.x.x/bin/graphql-engine`
+```
 nix-build -A hasura-cli
 ```
+` /nix/store/{PATH}-hasura-cli-x.x.x-bin/bin/hasura`
