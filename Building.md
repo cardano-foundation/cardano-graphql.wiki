@@ -9,15 +9,17 @@ yarn --offline --frozen-lockfile && yarn build
 
 # Nix
 ``` console
-nix-build -A cardano-graphql
+nix-build -A cardano-graphql -o nix-build
 ```
+`HASURA_URI=http://localhost:8080 node ./nix-build/packages/server/dist/index.js`
+
 ## Hasura
 Currently the Hasura components are sourced in this repository for convenience.
 ``` console
-nix-build -A graphql-engine
+nix-build -A graphql-engine -o nix-build
 ```
-`/nix/store/{PATH}-graphql-engine-x.x.x/bin/graphql-engine`
+`./nix-build/bin/graphql-graphql-engine`
 ```
-nix-build -A hasura-cli
+nix-build -A hasura-cli -o nix-build
 ```
-` /nix/store/{PATH}-hasura-cli-x.x.x-bin/bin/hasura`
+`./nix-build-bin/bin/hasura`
