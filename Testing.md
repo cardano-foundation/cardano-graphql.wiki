@@ -1,6 +1,6 @@
 This codebase implements a CI process with end-to-end tests and continuous development deployment for both the mainnet and testnet.
 
-## `@cardano-graphql/api-cardano-db-hasura`
+## @cardano-graphql/api-cardano-db-hasura
 The [test suites](https://github.com/input-output-hk/cardano-graphql/tree/master/packages/api-cardano-db-hasura/test) are scoped to the GraphQL queries, as defined in the [schema](https://github.com/input-output-hk/cardano-graphql/blob/master/api-cardano-db-hasura/src/schema.graphql), and are required to be passing before new code is merged. 
 
 ## Run all tests once
