@@ -1,6 +1,10 @@
 This codebase implements a CI process with end-to-end tests and continuous development deployment for both the mainnet and testnet.
 
-## @cardano-graphql/api-cardano-db-hasura
+## System Requirements
+* [Hasura CLI](https://hasura.io/docs/1.0/graphql/manual/hasura-cli/install-hasura-cli.html)
+
+## About the tests
+### @cardano-graphql/api-cardano-db-hasura
 The [test suites](https://github.com/input-output-hk/cardano-graphql/tree/master/packages/api-cardano-db-hasura/test) are scoped to the GraphQL queries, as defined in the [schema](https://github.com/input-output-hk/cardano-graphql/blob/master/packages/api-cardano-db-hasura/schema.graphql), and are required to be passing before new code is merged. 
 
 ## Run all tests once
@@ -16,14 +20,8 @@ With your [IDE configured](https://wallabyjs.com/download/)
 ```
 yarn dev
 ```
-Starts the service dependencies and performs a background task of auto-transpiling TS from the GraphQL schema.
+Starts the service dependencies
 
-### TDD `yarn dev:test`
-A [multiplex](https://www.npmjs.com/package/stmux) terminal with the code generator task, 
-services, tsc watcher, and jest watcher.
-
-## Starting the app `yarn start`
-Services and a [ts-node-dev](https://www.npmjs.com/package/ts-node-dev) watcher
 
 ## Integration test strategy
 It's convenient to use the Apollo Integration test server during development, particularly with 
