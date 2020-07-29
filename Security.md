@@ -13,7 +13,7 @@ boolean | string | RegExp | (string | RegExp)[]
 ALLOWED_ORIGINS=https://my-app.com
 ```
 ## Result Limits
-Query result sets have a `limit` and require pagination using `offset` arguments. A default limit is applied to each query in Hasura metadata.
+Query result sets have a `limit` and require pagination using `offset` arguments. A default limit of 100 is applied to each query in Hasura metadata.
 
 ## Depth Limit
 A configurable node depth limit prevents an highly nested query that would otherwise not be limited. More sophisticated query cost associations can be added as an optimisation at a later date if required.`process.env.QUERY_DEPTH_LIMIT=3`
