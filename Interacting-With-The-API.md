@@ -1,5 +1,10 @@
 # Interacting with the API
-The API is served over TCP, leveraging the existing infrastructure of HTTP. GraphQL adds a powerful query layer to give you complete control over the request, including the shape of the data in the response. Detailed below are some approaches for connecting and interacting with the API, however there may be other ways more suited for your use-case.
+The API is served over TCP, leveraging the existing infrastructure of HTTP. GraphQL adds a powerful query layer to give you complete control over the request, including the shape of the data in the response. 
+
+## Result sets are limited to 100 results
+You must use the combination of `order_by`, `limit`, and `offset` query params to paginate through larger result sets. The first query should have a `0` offset, then increment by the `limit`.
+ 
+Detailed below are some approaches for connecting and interacting with the API, however there may be other ways more suited for your use-case.
 
 Setup up a local stack using [docker-compose](https://github.com/input-output-hk/cardano-graphql/wiki/Docker), or use a public deployment.
 ### GraphQL Playground to develop a query
