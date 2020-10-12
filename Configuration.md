@@ -18,8 +18,29 @@ Cache hits on specific resolvers. This enables a sensible configuration, however
 ### `ENGINE_API_KEY`: String
 For use with [Apollo Platform](https://www.apollographql.com/docs/apollo-server/migration-engine/), or other compatible service to receive query traces.
 
+### `GENESIS_FILE_BYRON`
+Path the the network's Byron genesis file
+
+### `GENESIS_FILE_SHELLEY`
+Path to the network's Shelley genesis file
+
 ### `HASURA_URI`
 Hasura GraphQL server endpoint eg `http://localhost:8090/v1/graphql`
+
+### `POSTGRES_HOST`
+Database host
+
+### `POSTGRES_PORT`
+Database port
+
+### `POSTGRES_DB`
+Database name
+
+### `POSTGRES_PASSWORD`
+Database password
+
+### `POSTGRES_USER`
+Database user
 
 ### `PROMETHEUS_METRICS=true`
 Serves a Prometheus server request information exporter at `/metrics`
