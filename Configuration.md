@@ -25,7 +25,7 @@ Path the the network's Byron genesis file
 Path to the network's Shelley genesis file
 
 ### `HASURA_URI`
-Hasura GraphQL server endpoint eg `http://localhost:8090/v1/graphql`
+Hasura GraphQL server endpoint eg `http://localhost:8090`
 
 ### `POSTGRES_HOST`
 Database host
