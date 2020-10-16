@@ -19,7 +19,7 @@ Currently the Hasura components are sourced in this repository for convenience.
 ``` console
 nix-build -A graphql-engine -o nix-build/graphql-engine
 ```
-`./nix-build/graphql-engine/bin/graphql-graphql-engine`
+`./nix-build/graphql-engine/bin/graphql-engine`
 ```console
 nix-build -A hasura-cli -o nix-build/hasura-cli
 ```
