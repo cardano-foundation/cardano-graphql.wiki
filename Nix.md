@@ -27,12 +27,12 @@ In separate consoles:
   --enable-telemetry=false
 ```
 ``` console
-HASURA_URI=http://localhost:8090 \\
-GENESIS_FILE_BYRON=./config/network/mainnet/genesis/byron.json \\
-GENESIS_FILE_SHELLEY=./config/network/mainnet/genesis/shelley.json \\
-POSTGRES_DB=cexplorer \\
-POSTGRES_HOST=localhost \\
-POSTGRES_PASSWORD=somePassword \\
-POSTGRES_PORT=5432 \\
-POSTGRES_USER=someUsername \\
+HASURA_URI=http://localhost:8090 \
+GENESIS_FILE_BYRON=${PWD}/config/network/mainnet/genesis/byron.json \
+GENESIS_FILE_SHELLEY=${PWD}/config/network/mainnet/genesis/shelley.json \
+POSTGRES_DB=cexplorer \
+POSTGRES_HOST=localhost \
+POSTGRES_PASSWORD=somePassword \
+POSTGRES_PORT=5432 \
+POSTGRES_USER=someUsername \
 ./nix-build/cardano-graphql/bin/cardano-graphql
