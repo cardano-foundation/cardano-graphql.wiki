@@ -4,10 +4,11 @@ Metadata and SQL migrations are performed by `@cardano-graphql/server` using [Ha
 
 # User Guides
 - [Docker](https://github.com/input-output-hk/cardano-graphql/wiki/Docker)
+- [Nix](https://github.com/input-output-hk/cardano-graphql/wiki/Nix)
+- [Build From Source With Yarn](https://github.com/input-output-hk/cardano-graphql/wiki/Build-From-Source-With-Yarn)
 - [Configuration](https://github.com/input-output-hk/cardano-graphql/wiki/Configuration)
 - [Client Libraries](https://github.com/input-output-hk/cardano-graphql/wiki/Client-Libraries)
 - [Interacting With The API](https://github.com/input-output-hk/cardano-graphql/wiki/Interacting-With-The-API)
-- [Building](https://github.com/input-output-hk/cardano-graphql/wiki/Building)
 - [Testing](https://github.com/input-output-hk/cardano-graphql/wiki/Testing)
 
 # Maintainer Guides
