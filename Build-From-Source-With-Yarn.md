@@ -4,4 +4,14 @@ git clone --branch {VERSION_TAG} https://github.com/input-output-hk/cardano-grap
 cd cardano-graphql
 yarn --offline --frozen-lockfile && yarn build
 ```
-`HASURA_URI=http://localhost:8080 node ./packages/server/dist/index.js`
+``` console
+HASURA_URI=http://localhost:8090 \\
+GENESIS_FILE_BYRON=./config/network/mainnet/genesis/byron.json \\
+GENESIS_FILE_SHELLEY=./config/network/mainnet/genesis/shelley.json \\
+POSTGRES_DB=cexplorer \\
+POSTGRES_HOST=localhost \\
+POSTGRES_PASSWORD=somePassword \\
+POSTGRES_PORT=5432 \\
+POSTGRES_USER=someUsername \\
+node ./packages/server/dist/index.js
+```
