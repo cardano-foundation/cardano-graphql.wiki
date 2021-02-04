@@ -15,6 +15,12 @@ Default: `3100`
 ### `CACHE_ENABLED=true`
 Cache hits on specific resolvers. This enables a sensible configuration, however may become more flexible in the future.
 
+### `CARDANO_CLI_PATH`
+Path to the [`cardano-cli`](https://github.com/input-output-hk/cardano-node/tree/master/cardano-cli) binary
+
+### `CARDANO_NODE_SOCKET_PATH`
+Path to the [`cardano-node`](https://github.com/input-output-hk/cardano-node) socket
+
 ### `ENGINE_API_KEY`: String
 For use with [Apollo Platform](https://www.apollographql.com/docs/apollo-server/migration-engine/), or other compatible service to receive query traces.
 
@@ -27,6 +33,21 @@ Path to the network's Shelley genesis file
 ### `HASURA_URI`
 Hasura GraphQL server endpoint eg `http://localhost:8090`
 
+### `HASURA_CLI_PATH`
+Path to the [`hasura`](https://hasura.io/docs/1.0/graphql/core/hasura-cli/install-hasura-cli.html) binary.
+
+### `JQ_PATH`
+Path to the [`jq`](https://stedolan.github.io/jq/) binary
+
+### `LISTEN_ADDRESS`
+Network address for the GraphQL server.
+
+### `LOGGER_MIN_SEVERITY`
+`trace` | `debug` | `info` - default | `warn` | `error` | `fatal`
+
+### `POLLING_INTERVAL_ADA_SUPPLY`
+Number of seconds between refreshing the circulating supply value cache. Default is 60 seconds
+ 
 ### `POSTGRES_HOST`
 Database host
 
