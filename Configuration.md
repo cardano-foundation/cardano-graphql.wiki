@@ -46,7 +46,16 @@ Network address for the GraphQL server.
 `trace` | `debug` | `info` - default | `warn` | `error` | `fatal`
 
 ### `POLLING_INTERVAL_ADA_SUPPLY`
-Number of seconds between refreshing the circulating supply value cache. Default is 60 seconds
+Number of milliseconds between refreshing the circulating supply value cache. Default is 60 seconds (60000)
+
+### `POLLING_INTERVAL_METADATA_SYNC_INITIAL`
+Number of milliseconds after initially discovering the asset on chain to query the Token Metadata registry up to five times.
+Default 5 mins (300000)
+
+### `POLLING_INTERVAL_METADATA_SYNC_ONGOING`
+Number of milliseconds between checking the Token Metadata registry for changes, or to detect assets that were not detected
+in the initial loop.
+Default 1hr (3600000)
  
 ### `POSTGRES_HOST`
 Database host
