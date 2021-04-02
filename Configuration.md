@@ -45,6 +45,9 @@ Network address for the GraphQL server.
 ### `LOGGER_MIN_SEVERITY`
 `trace` | `debug` | `info` - default | `warn` | `error` | `fatal`
 
+### `METADATA_SERVER_URI`
+Cardano asset metadata server. Defaults to `https://tokens.cardano.org` in the Dockerfile
+
 ### `POLLING_INTERVAL_ADA_SUPPLY`
 Number of milliseconds between refreshing the circulating supply value cache. Default is 60 seconds (60000)
 
