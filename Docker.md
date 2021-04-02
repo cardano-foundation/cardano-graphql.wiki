@@ -44,6 +44,9 @@ docker-compose stop
 docker volume ls
 # copy the volume ending in *_postgres-data to the clipboard
 docker volume rm [PASTE]
+docker volume ls
+# copy the volume ending in *_db-sync-data to the clipboard
+docker volume rm [PASTE]
 docker-compose start
 ```
 
