@@ -12,14 +12,13 @@ See [CORS](https://github.com/input-output-hk/cardano-graphql/wiki/Security#cors
 ### `API_PORT`: Number
 Default: `3100`
 
+### `ASSET_METADATA_UPDATE_INTERVAL`: Number
+
 ### `CACHE_ENABLED=true`
 Cache hits on specific resolvers. This enables a sensible configuration, however may become more flexible in the future.
 
-### `CARDANO_CLI_PATH`
-Path to the [`cardano-cli`](https://github.com/input-output-hk/cardano-node/tree/master/cardano-cli) binary
-
-### `CARDANO_NODE_SOCKET_PATH`
-Path to the [`cardano-node`](https://github.com/input-output-hk/cardano-node) socket
+### `CARDANO_NODE_CONFIG_PATH`
+Path to the [`cardano-node`](https://github.com/input-output-hk/cardano-node) config file
 
 ### `ENGINE_API_KEY`: String
 For use with [Apollo Platform](https://www.apollographql.com/docs/apollo-server/migration-engine/), or other compatible service to receive query traces.
@@ -36,29 +35,23 @@ Hasura GraphQL server endpoint eg `http://localhost:8090`
 ### `HASURA_CLI_PATH`
 Path to the [`hasura`](https://hasura.io/docs/1.0/graphql/core/hasura-cli/install-hasura-cli.html) binary.
 
-### `JQ_PATH`
-Path to the [`jq`](https://stedolan.github.io/jq/) binary
-
 ### `LISTEN_ADDRESS`
 Network address for the GraphQL server.
 
 ### `LOGGER_MIN_SEVERITY`
 `trace` | `debug` | `info` - default | `warn` | `error` | `fatal`
 
+### `MAX_QUERY_COMPLEXITY`
+
 ### `METADATA_SERVER_URI`
 Cardano asset metadata server. Defaults to `https://tokens.cardano.org` in the Docker image.
 
+### `OGMIOS_HOST`
+
+### `OGMIOS_PORT`
+
 ### `POLLING_INTERVAL_ADA_SUPPLY`
 Number of milliseconds between refreshing the circulating supply value cache. Default is 60 seconds (60000)
-
-### `POLLING_INTERVAL_METADATA_SYNC_INITIAL`
-Number of milliseconds after initially discovering the asset on chain to query the Token Metadata registry up to five times.
-Default 5 mins (300000)
-
-### `POLLING_INTERVAL_METADATA_SYNC_ONGOING`
-Number of milliseconds between checking the Token Metadata registry for changes, or to detect assets that were not detected
-in the initial loop.
-Default 1hr (3600000)
  
 ### `POSTGRES_HOST`
 Database host
@@ -66,14 +59,14 @@ Database host
 ### `POSTGRES_PORT`
 Database port
 
-### `POSTGRES_DB`
-Database name
+### `POSTGRES_DB` | `POSTGRES_DB_FILE`
+Database name or path to secret file containing it.
 
-### `POSTGRES_PASSWORD`
-Database password
+### `POSTGRES_PASSWORD` | `POSTGRES_PASSWORD_FILE`
+Database password or path to secret file containing it.
 
-### `POSTGRES_USER`
-Database user
+### `POSTGRES_USER` | `POSTGRES_USER_FILE`
+Database user or path to secret file containing it.
 
 ### `PROMETHEUS_METRICS=true`
 Serves a Prometheus server request information exporter at `/metrics`
