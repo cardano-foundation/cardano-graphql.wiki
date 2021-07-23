@@ -13,7 +13,7 @@ boolean | string | RegExp | (string | RegExp)[]
 ALLOWED_ORIGINS=https://my-app.com
 ```
 ## Result Limits
-Query result sets have a `limit` and require pagination using `offset` arguments. A default limit of 100 is applied to each query in Hasura metadata.
+Query result sets have a `limit` and require pagination using `offset` arguments. A default limit of 2500 is applied to each query in Hasura metadata.
 
 ## Depth Limit
 A configurable node depth limit prevents an highly nested query that would otherwise not be limited. More sophisticated query cost associations can be added as an optimisation at a later date if required.`process.env.QUERY_DEPTH_LIMIT=3`
@@ -33,3 +33,6 @@ A configurable node depth limit prevents an highly nested query that would other
   }
 }
 ```
+
+## Query Complexity Limit
+The server can reject queries that are overly complex, which is determined by the addition of pre-determined costs of returning each field. You can control this limit using `MAX_QUERY_COMPLEXITY`, to either tighten or relax the default of `5000`. It's also possible to provide a custom complexity plan if using the API packages in an existing server.
