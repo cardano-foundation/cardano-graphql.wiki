@@ -47,9 +47,8 @@ docker volume rm [PASTE]
 docker volume ls
 # copy the volume ending in *_db-sync-data to the clipboard
 docker volume rm [PASTE]
-docker-compose start
 ```
-
+Now follow the [Getting Started](https://github.com/input-output-hk/cardano-graphql#getting-started) instructions in the README.
 ## Stop and remove containers, networks, images, and volumes
 :warning: Only do this if you need to wipe all state from the host.
 ```
