@@ -69,7 +69,7 @@ Database password or path to secret file containing it.
 Database user or path to secret file containing it.
 
 ### `PROMETHEUS_METRICS=true`
-Serves a Prometheus server request information exporter at `/metrics`
+Serves a Prometheus server request information exporter at `/metrics`. Must also set `TRACING=true`. 
 
 ### `QUERY_DEPTH_LIMIT`
 Default `10`
