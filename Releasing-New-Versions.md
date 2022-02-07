@@ -10,10 +10,10 @@
 2. Perform any requested checks.
 3. Request the release candidate be deployed to the `testnet` network Cardano Explorer instance, and state be refreshed if advised by the development engineer.
 
+* https://explorer.cardano-testnet.iohkdev.io/
+* https://explorer.shelley-qa.dev.cardano.org/
+
 ## Release
 1. Use the GitHub GUI to create a release draft and tag from the release branch, matching the version in [package.json](https://github.com/input-output-hk/cardano-graphql/blob/master/package.json)
 2. Request sign-off from the required stakeholders.
 3. The [post-release workflow](https://github.com/input-output-hk/cardano-graphql/actions/workflows/post_release.yml) will build a Docker image for the version and deploy it to dockerhub.
-
-* https://explorer.cardano-testnet.iohkdev.io/
-* https://explorer.shelley-qa.dev.cardano.org/
