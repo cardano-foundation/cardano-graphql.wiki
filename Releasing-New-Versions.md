@@ -15,3 +15,5 @@
 2. Request sign-off from the required stakeholders.
 3. The [post-release workflow](https://github.com/input-output-hk/cardano-graphql/actions/workflows/post_release.yml) will build a Docker image for the version and deploy it to dockerhub.
 
+* https://explorer.cardano-testnet.iohkdev.io/
+* https://explorer.shelley-qa.dev.cardano.org/
