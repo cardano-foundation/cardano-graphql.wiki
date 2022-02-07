@@ -10,8 +10,8 @@
 2. Perform any requested checks.
 3. Request the release candidate be deployed to the `testnet` network Cardano Explorer instance, and state be refreshed if advised by the development engineer.
 
-* https://explorer.cardano-testnet.iohkdev.io/
 * https://explorer.shelley-qa.dev.cardano.org/
+* https://explorer.cardano-testnet.iohkdev.io/
 
 ## Release
 1. Use the GitHub GUI to create a release draft and tag from the release branch, matching the version in [package.json](https://github.com/input-output-hk/cardano-graphql/blob/master/package.json)
