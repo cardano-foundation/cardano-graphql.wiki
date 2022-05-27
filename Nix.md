@@ -28,6 +28,7 @@ In separate consoles:
 ```
 ``` console
 CARDANO_NODE_CONFIG_PATH=${PWD}/config/network/mainnet/cardano-node/config.json \
+HASURA_CLI_PATH=hasura \
 HASURA_URI=http://localhost:8090 \
 GENESIS_FILE_BYRON=${PWD}/config/network/mainnet/genesis/byron.json \
 GENESIS_FILE_SHELLEY=${PWD}/config/network/mainnet/genesis/shelley.json \
