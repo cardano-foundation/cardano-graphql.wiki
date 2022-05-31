@@ -32,6 +32,7 @@ HASURA_CLI_PATH=hasura \
 HASURA_URI=http://localhost:8090 \
 GENESIS_FILE_BYRON=${PWD}/config/network/mainnet/genesis/byron.json \
 GENESIS_FILE_SHELLEY=${PWD}/config/network/mainnet/genesis/shelley.json \
+METADATA_SERVER_URI=https://tokens.cardano.org \
 POSTGRES_DB=cexplorer \
 POSTGRES_HOST=localhost \
 POSTGRES_PASSWORD=somePassword \
