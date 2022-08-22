@@ -12,8 +12,16 @@ The [test suites](https://github.com/input-output-hk/cardano-graphql/tree/master
 git clone https://github.com/input-output-hk/cardano-graphql.git
 cd cardano-graphql
 yarn --offline && yarn build
+```
+start server
+``` yarn preview:up ``` or ``` yarn preprod:up ```
+
+run tests
+``` 
 yarn test
 ```
+ 
+
 ## TDD
 ### Wallaby.js
 With your [IDE configured](https://wallabyjs.com/download/)
