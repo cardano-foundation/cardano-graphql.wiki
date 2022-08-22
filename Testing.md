@@ -15,7 +15,7 @@ yarn --offline && yarn build
 ```
 start server
 
-``` yarn preview:up ``` or ``` yarn preprod:up ```
+``` yarn preview:up ```   or   ``` yarn preprod:up ```
 
 run tests
 ``` 
