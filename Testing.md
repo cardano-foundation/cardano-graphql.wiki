@@ -8,15 +8,14 @@ This codebase implements a CI process with end-to-end tests and continuous devel
 The [test suites](https://github.com/input-output-hk/cardano-graphql/tree/master/packages/api-cardano-db-hasura/test) are scoped to the GraphQL queries, as defined in the [schema](https://github.com/input-output-hk/cardano-graphql/blob/master/packages/api-cardano-db-hasura/schema.graphql), and are required to be passing before new code is merged. 
 
 ## Run all tests once
-```
+``` 
 git clone https://github.com/input-output-hk/cardano-graphql.git
 cd cardano-graphql
 yarn --offline && yarn build
 ```
 start server
-``` 
-yarn preview:up ``` or ``` yarn preprod:up 
-```
+
+``` yarn preview:up ``` or ``` yarn preprod:up ```
 
 run tests
 ``` 
