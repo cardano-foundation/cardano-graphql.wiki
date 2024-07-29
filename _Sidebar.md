@@ -5,6 +5,7 @@
 * [[Configuration]]
 * [[Client Libraries]]
 * [[Interacting With The API]]
+* [[Security]]
 
 **Maintainer Guides**
 * [[Development]]
