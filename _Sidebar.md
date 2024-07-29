@@ -1,13 +1,13 @@
-**[[Home]]**
+**🏠 [[Home]]**
 
-**User Guides**
+**📙 User Guides**
 * [[Building and Running With Docker|Docker]]
 * [[Configuration]]
 * [[Client Libraries]]
 * [[Interacting With The API]]
 * [[Security]]
 
-**Maintainer Guides**
+**🛠️ Maintainer Guides**
 * [[Development]]
 * [[Testing]]
 * [[Releasing New Versions]]
