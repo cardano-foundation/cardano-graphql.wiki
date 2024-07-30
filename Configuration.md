@@ -20,6 +20,12 @@ Cache hits on specific resolvers. This enables a sensible configuration, however
 ### `CARDANO_NODE_CONFIG_PATH`
 Path to the [`cardano-node`](https://github.com/input-output-hk/cardano-node) config file
 
+### `CHAIN_FOLLOWER_START_SLOT`: Number
+Sets the slot number for starting asset metadata synchronization, allowing you to skip initial eras on Mainnet where no asset data is present. Must be used in conjunction with `CHAIN_FOLLOWER_START_ID`.
+
+### `CHAIN_FOLLOWER_START_ID`: String
+Specifies the block header hash for the `CHAIN_FOLLOWER_START_SLOT`, ensuring accurate synchronization resumption. Used together with `CHAIN_FOLLOWER_START_SLOT` to optimize asset metadata sync by bypassing early eras on Mainnet.
+
 ### `ENGINE_API_KEY`: String
 For use with [Apollo Platform](https://www.apollographql.com/docs/apollo-server/migration-engine/), or other compatible service to receive query traces.
 
@@ -43,8 +49,8 @@ Network address for the GraphQL server.
 
 ### `MAX_QUERY_COMPLEXITY`
 
-### `METADATA_SERVER_URI`
-Cardano asset metadata server. Defaults to `https://tokens.cardano.org` in the Docker image.
+### `METADATA_SERVER_URI`: String
+Sets the URI for the Cardano asset metadata server. The recommended way to run is using a local metadata server to avoid rate limits and ensure faster synchronization. However, if needed, it is possible to use the global environment by setting the `METADATA_SERVER_URI` to `https://tokens.cardano.org` for Mainnet or `https://metadata.world.dev.cardano.org` for other networks. Note that using the global environment may lead to long sync times due to daily request limits.
 
 ### `OGMIOS_HOST`
 
