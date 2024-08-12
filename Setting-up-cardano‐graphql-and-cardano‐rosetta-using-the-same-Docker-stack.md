@@ -108,6 +108,8 @@
           - node-ipc:/ipc
           - node-db:/node/db
           - ./config/network/${NETWORK:-mainnet}:/config
+          - cardano-bin:/usr/local/bin
+          - nix-store:/nix/store
         entrypoint: cardano-node run --database-path /node/db --socket-path /ipc/node.socket --topology /config/cardano-node/topology.json --config /config/cardano-node/config.json
         
       ogmios:
@@ -255,11 +257,13 @@
         build:
           context: ./cardano-rosetta/
           dockerfile: Dockerfile
-        entrypoint: ["node", "dist/src/server/index.js"] 
+        entrypoint: [
+            "node", "dist/src/server/index.js"
+        ]
         environment:
           - NETWORK=${NETWORK:-mainnet}
           - CARDANO_NODE_SOCKET_PATH=/ipc/node.socket
-          - DB_CONNECTION_STRING=postgresql://postgres:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT:-5432}/${POSTGRES_DB}
+          - DB_CONNECTION_STRING=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT}/${POSTGRES_DB}
           - GENESIS_SHELLEY_PATH=/config/genesis/shelley.json
           - LOGGER_LEVEL=${LOGGER_MIN_SEVERITY:-info}
           - PORT=${ROSETTA_PORT:-8077}
@@ -282,7 +286,8 @@
         volumes:
           - node-ipc:/ipc
           - ./cardano-rosetta/config/network/${NETWORK:-mainnet}:/config
-          - /usr/local/bin/:/usr/local/bin/
+          - cardano-bin:/usr/local/bin
+          - nix-store:/nix/store
         ports:
           - ${ROSETTA_PORT:-8077}:8077
         depends_on:
@@ -303,6 +308,8 @@
       node-db:
       node-ipc:
       postgres14-data:
+      cardano-bin:
+      nix-store:
    ```
 </details>
 
@@ -318,6 +325,9 @@
   <summary><i>Mainnet</i></summary>
 
    ```bash
+   export POSTGRES_PASSWORD=$(cat ./placeholder-secrets/postgres_password) && \
+   export POSTGRES_DB=$(cat ./placeholder-secrets/postgres_db) && \
+   export POSTGRES_USER=$(cat ./placeholder-secrets/postgres_user) && \
    DOCKER_BUILDKIT=1 \
    COMPOSE_DOCKER_CLI_BUILD=1 \
    CHAIN_FOLLOWER_START_SLOT=23068800 \
@@ -333,6 +343,9 @@
   <summary><i>Preprod</i></summary>
 
    ```bash
+   export POSTGRES_PASSWORD=$(cat ./placeholder-secrets/postgres_password) && \
+   export POSTGRES_DB=$(cat ./placeholder-secrets/postgres_db) && \
+   export POSTGRES_USER=$(cat ./placeholder-secrets/postgres_user) && \
    DOCKER_BUILDKIT=1 \
    COMPOSE_DOCKER_CLI_BUILD=1 \
    NETWORK=preprod \
@@ -349,6 +362,9 @@
   <summary><i>Preview</i></summary>
 
    ```bash
+   export POSTGRES_PASSWORD=$(cat ./placeholder-secrets/postgres_password) && \
+   export POSTGRES_DB=$(cat ./placeholder-secrets/postgres_db) && \
+   export POSTGRES_USER=$(cat ./placeholder-secrets/postgres_user) && \
    DOCKER_BUILDKIT=1 \
    COMPOSE_DOCKER_CLI_BUILD=1 \
    NETWORK=preview \
@@ -365,6 +381,9 @@
   <summary><i>Sanchonet</i></summary>
 
    ```bash
+   export POSTGRES_PASSWORD=$(cat ./placeholder-secrets/postgres_password) && \
+   export POSTGRES_DB=$(cat ./placeholder-secrets/postgres_db) && \
+   export POSTGRES_USER=$(cat ./placeholder-secrets/postgres_user) && \
    DOCKER_BUILDKIT=1 \
    COMPOSE_DOCKER_CLI_BUILD=1 \
    NETWORK=sanchonet \
@@ -377,4 +396,4 @@
    ```
 </details>
 
-*Note:* Ensure you use the appropriate network configuration by selecting the correct environment variables for each network. Refer to the `README.md` in the `cardano-graphql` repository for more detailed instructions on configuring these settings for other environments.
+*Note:* Ensure you use the appropriate network configuration by selecting the correct environment variables for each network. Refer to the [README](https://github.com/cardano-foundation/cardano-graphql/blob/master/README.md) in the `cardano-graphql` repository for more detailed instructions on configuring these settings for other environments.
