@@ -4,7 +4,7 @@
    ```bash
    git clone \
      --single-branch \
-     --branch 8.2.0 \
+     --branch 8.2.1 \
      --recurse-submodules \
      https://github.com/cardano-foundation/cardano-graphql.git \
      && cd cardano-graphql
@@ -14,7 +14,7 @@
    ```bash
    git clone \
      --single-branch \
-     --branch 2.3.1 \
+     --branch 2.3.2 \
      https://github.com/cardano-foundation/cardano-rosetta.git
    ```
 
@@ -132,7 +132,7 @@
 
       cardano-db-sync:
         platform: linux/x86_64
-        image: ghcr.io/intersectmbo/cardano-db-sync:${CARDANO_DB_SYNC_VERSION:-13.3.0.0}
+        image: ghcr.io/intersectmbo/cardano-db-sync:${CARDANO_DB_SYNC_VERSION:-13.4.0.0}
         command: [
           "--config", "/config/cardano-db-sync/config.json",
           "--socket-path", "/node-ipc/node.socket"
@@ -164,7 +164,7 @@
       hasura:
         build:
           context: ./packages/api-cardano-db-hasura/hasura
-        image: cardanofoundation/cardano-graphql-hasura:${CARDANO_GRAPHQL_VERSION:-8.2.0}
+        image: cardanofoundation/cardano-graphql-hasura:${CARDANO_GRAPHQL_VERSION:-8.2.1}
         ports:
           - ${HASURA_PORT:-8090}:8080
         depends_on:
@@ -188,7 +188,7 @@
         build:
           context: .
           target: background
-        image: cardanofoundation/cardano-graphql-background:${CARDANO_GRAPHQL_VERSION:-8.2.0}-${NETWORK:-mainnet}
+        image: cardanofoundation/cardano-graphql-background:${CARDANO_GRAPHQL_VERSION:-8.2.1}-${NETWORK:-mainnet}
         depends_on:
           - "hasura"
           - "postgres"
@@ -216,7 +216,7 @@
             - NETWORK=${NETWORK:-mainnet}
           context: .
           target: server
-        image: cardanofoundation/cardano-graphql-server:${CARDANO_GRAPHQL_VERSION:-8.2.0}-${NETWORK:-mainnet}
+        image: cardanofoundation/cardano-graphql-server:${CARDANO_GRAPHQL_VERSION:-8.2.1}-${NETWORK:-mainnet}
         environment:
           - ALLOW_INTROSPECTION=true
           - CACHE_ENABLED=true
