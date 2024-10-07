@@ -4,7 +4,7 @@
    ```bash
    git clone \
      --single-branch \
-     --branch 8.2.1 \
+     --branch 8.2.2 \
      --recurse-submodules \
      https://github.com/cardano-foundation/cardano-graphql.git \
      && cd cardano-graphql
@@ -14,7 +14,7 @@
    ```bash
    git clone \
      --single-branch \
-     --branch 2.3.2 \
+     --branch 2.3.3 \
      https://github.com/cardano-foundation/cardano-rosetta.git
    ```
 
@@ -24,47 +24,47 @@
   <summary><code>cardano-graphql/cardano-rosetta/Dockerfile</code></summary>
 
    ```dockerfile
-   ARG UBUNTU_VERSION=22.04
-   FROM ubuntu:${UBUNTU_VERSION} AS base
-   ENV DEBIAN_FRONTEND=noninteractive
+ARG UBUNTU_VERSION=22.04
+FROM ubuntu:${UBUNTU_VERSION} AS base
+ENV DEBIAN_FRONTEND=noninteractive
 
-   RUN apt-get update -y && apt-get install -y \
-     build-essential \
-     git \
-     curl \
-     jq \
-     lsb-release \
-     wget \
-     libffi-dev \
-     libgmp-dev \
-     libssl-dev \
-     libtinfo-dev \
-     zlib1g-dev
+RUN apt-get update -y && apt-get install -y \
+  build-essential \
+  git \
+  curl \
+  jq \
+  lsb-release \
+  wget \
+  libffi-dev \
+  libgmp-dev \
+  libssl-dev \
+  libtinfo-dev \
+  zlib1g-dev
 
-   ARG NODEJS_MAJOR_VERSION=18
-   RUN curl -fsSL https://deb.nodesource.com/setup_${NODEJS_MAJOR_VERSION}.x | bash - && \
-     apt-get install -y nodejs
-   RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - && \
-     echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list && \
-     apt-get update && apt-get install -y yarn
+ARG NODEJS_MAJOR_VERSION=18
+RUN curl -fsSL https://deb.nodesource.com/setup_${NODEJS_MAJOR_VERSION}.x | bash - && \
+  apt-get install -y nodejs
+RUN curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | apt-key add - && \
+  echo "deb https://dl.yarnpkg.com/debian/ stable main" | tee /etc/apt/sources.list.d/yarn.list && \
+  apt-get update && apt-get install -y yarn
 
-   FROM base as rosetta-server-builder
-   WORKDIR /app
+FROM base as rosetta-server-builder
+WORKDIR /app
 
-   COPY cardano-rosetta-server/package.json cardano-rosetta-server/yarn.lock ./
-   RUN yarn install --frozen-lockfile --non-interactive
+COPY cardano-rosetta-server/package.json cardano-rosetta-server/yarn.lock ./
+RUN yarn install --frozen-lockfile --non-interactive
 
-   COPY cardano-rosetta-server/ ./
-   RUN yarn build
+COPY cardano-rosetta-server/ ./
+RUN yarn build
 
-   FROM base as cardano-rosetta-server
-   WORKDIR /app
+FROM base as cardano-rosetta-server
+WORKDIR /app
 
-   COPY --from=rosetta-server-builder /app/dist ./dist
-   COPY --from=rosetta-server-builder /app/node_modules ./node_modules
-   COPY --from=rosetta-server-builder /app/package.json ./package.json
+COPY --from=rosetta-server-builder /app/dist ./dist
+COPY --from=rosetta-server-builder /app/node_modules ./node_modules
+COPY --from=rosetta-server-builder /app/package.json ./package.json
 
-   CMD ["node", "dist/src/server/index.js"]
+CMD ["node", "dist/src/server/index.js"]
    ```
 
 </details>
@@ -75,241 +75,241 @@
   <summary><code>cardano-graphql/docker-compose.yml</code></summary>
 
    ```yaml
-    services:
-      postgres:
-        image: postgres:${POSTGRES_VERSION:-14.10-alpine}
-        environment:
-          - POSTGRES_LOGGING=true
-          - POSTGRES_DB_FILE=/run/secrets/postgres_db
-          - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
-          - POSTGRES_USER_FILE=/run/secrets/postgres_user
-        ports:
-          - ${POSTGRES_PORT:-5432}:${POSTGRES_PORT:-5432}
-        command: -p ${POSTGRES_PORT:-5432}
-        secrets:
-          - postgres_db
-          - postgres_password
-          - postgres_user
-        shm_size: '2gb'
-        volumes:
-          - postgres14-data:/var/lib/postgresql/data
-        restart: on-failure
-        logging:
-          driver: "json-file"
-          options:
-            max-size: "200k"
-            max-file: "10"
-
-      cardano-node:
-        image: ghcr.io/intersectmbo/cardano-node:${CARDANO_NODE_VERSION:-9.1.0}
-        environment:
-          - NETWORK=${NETWORK:-mainnet}
-        volumes:
-          - node-ipc:/ipc
-          - node-db:/node/db
-          - ./config/network/${NETWORK:-mainnet}:/config
-          - cardano-bin:/usr/local/bin
-          - nix-store:/nix/store
-        entrypoint: cardano-node run --database-path /node/db --socket-path /ipc/node.socket --topology /config/cardano-node/topology.json --config /config/cardano-node/config.json
-        
-      ogmios:
-        image: cardanosolutions/ogmios:${OGMIOS_VERSION:-v6.5.0}
-        command:
-          - --host
-          - 0.0.0.0
-          - --node-socket
-          - /ipc/node.socket
-          - --node-config
-          - /config/cardano-node/config.json
-          - --log-level-websocket
-          - error
-        volumes:
-          - node-ipc:/ipc
-          - ./config/network/${NETWORK:-mainnet}:/config
-        ports:
-          - ${OGMIOS_PORT:-1337}:1337
-        restart: on-failure
-
-      cardano-db-sync:
-        platform: linux/x86_64
-        image: ghcr.io/intersectmbo/cardano-db-sync:${CARDANO_DB_SYNC_VERSION:-13.4.0.0}
-        command: [
-          "--config", "/config/cardano-db-sync/config.json",
-          "--socket-path", "/node-ipc/node.socket"
-        ]
-        environment:
-          - POSTGRES_HOST=postgres
-          - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-          - RESTORE_SNAPSHOT=${RESTORE_SNAPSHOT:-}
-          - RESTORE_RECREATE_DB=N
-        depends_on:
-          - cardano-node
-          - postgres
-        secrets:
-          - postgres_password
-          - postgres_user
-          - postgres_db
-        volumes:
-          - ./config/network/${NETWORK:-mainnet}:/config
-          - db-sync-data:/var/lib/cexplorer
-          - node-ipc:/node-ipc
-        restart: on-failure
-        stop_signal: SIGINT
-        logging:
-          driver: "json-file"
-          options:
-            max-size: "200k"
-            max-file: "10"
-
-      hasura:
-        build:
-          context: ./packages/api-cardano-db-hasura/hasura
-        image: cardanofoundation/cardano-graphql-hasura:${CARDANO_GRAPHQL_VERSION:-8.2.1}
-        ports:
-          - ${HASURA_PORT:-8090}:8080
-        depends_on:
-          - "postgres"
-        restart: on-failure
-        environment:
-          - HASURA_GRAPHQL_ENABLE_CONSOLE=true
-          - HASURA_GRAPHQL_CORS_DOMAIN=http://localhost:9695
-          - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-        secrets:
-          - postgres_db
-          - postgres_password
-          - postgres_user
-        logging:
-          driver: "json-file"
-          options:
-            max-size: "200k"
-            max-file: "10"
-
-      background:
-        build:
-          context: .
-          target: background
-        image: cardanofoundation/cardano-graphql-background:${CARDANO_GRAPHQL_VERSION:-8.2.1}-${NETWORK:-mainnet}
-        depends_on:
-          - "hasura"
-          - "postgres"
-        environment:
-          - LOGGER_MIN_SEVERITY=${LOGGER_MIN_SEVERITY:-info}
-          - METADATA_SERVER_URI=${METADATA_SERVER_URI:-http://token-metadata-registry:${TOKEN_REGISTRY_PORT:-8080}}
-          - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-          - CHAIN_FOLLOWER_START_SLOT=${CHAIN_FOLLOWER_START_SLOT:-0}
-          - CHAIN_FOLLOWER_START_ID=${CHAIN_FOLLOWER_START_ID:-}
-        restart: on-failure
-        secrets:
-          - postgres_db
-          - postgres_password
-          - postgres_user
-        logging:
-          driver: "json-file"
-          options:
-            max-size: "200k"
-            max-file: "10"
-
-      server:
-        platform: linux/x86_64
-        build:
-          args:
-            - NETWORK=${NETWORK:-mainnet}
-          context: .
-          target: server
-        image: cardanofoundation/cardano-graphql-server:${CARDANO_GRAPHQL_VERSION:-8.2.1}-${NETWORK:-mainnet}
-        environment:
-          - ALLOW_INTROSPECTION=true
-          - CACHE_ENABLED=true
-          - LOGGER_MIN_SEVERITY=${LOGGER_MIN_SEVERITY:-info}
-          - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-        expose:
-          - ${API_PORT:-3100}
-        ports:
-          - ${API_PORT:-3100}:3100
-        restart: on-failure
-        logging:
-          driver: "json-file"
-          options:
-            max-size: "200k"
-            max-file: "10"
-
-      token-metadata-registry:
-        build:
-          context: .
-          target: token-registry
-        ports:
-          - ${TOKEN_REGISTRY_PORT:-8080}:8080
-        environment:
-          - TOKEN_METADATA_SYNC_JOB=true
-          - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-          - POSTGRES_HOST=postgres
-          - DB_SCHEMA=tokenregistry
-          - NETWORK=${NETWORK:-mainnet}
-        secrets:
-          - postgres_db
-          - postgres_password
-          - postgres_user
-        restart: on-failure
-        depends_on:
-          - postgres
-
-      cardano-rosetta:
-        build:
-          context: ./cardano-rosetta/
-          dockerfile: Dockerfile
-        entrypoint: [
-            "node", "dist/src/server/index.js"
-        ]
-        environment:
-          - NETWORK=${NETWORK:-mainnet}
-          - CARDANO_NODE_SOCKET_PATH=/ipc/node.socket
-          - DB_CONNECTION_STRING=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT}/${POSTGRES_DB}
-          - GENESIS_SHELLEY_PATH=/config/genesis/shelley.json
-          - LOGGER_LEVEL=${LOGGER_MIN_SEVERITY:-info}
-          - PORT=${ROSETTA_PORT:-8077}
-          - TOPOLOGY_FILE_PATH=/config/cardano-node/topology.json
-          - CARDANO_CLI_PATH=/usr/local/bin/cardano-cli
-          - CARDANO_NODE_PATH=/usr/local/bin/cardano-node
-          - BIND_ADDRESS=0.0.0.0
-          - CARDANO_NETWORK=${NETWORK:-mainnet}
-          - DEFAULT_RELATIVE_TTL=1000
-          - CACHE_TTL=300
-          - PAGE_SIZE=100
-          - OGMIOS_HOST=localhost
-          - OGMIOS_PORT=${OGMIOS_PORT:-1337}
-          - DEFAULT_POOL_DEPOSIT=500000000
-          - DEFAULT_KEY_DEPOSIT=2000000
-        secrets:
-          - postgres_password
-          - postgres_user
-          - postgres_db
-        volumes:
-          - node-ipc:/ipc
-          - ./cardano-rosetta/config/network/${NETWORK:-mainnet}:/config
-          - cardano-bin:/usr/local/bin
-          - nix-store:/nix/store
-        ports:
-          - ${ROSETTA_PORT:-8077}:8077
-        depends_on:
-          - cardano-node
-          - cardano-db-sync
-        restart: on-failure
-
+services:
+  postgres:
+    image: postgres:${POSTGRES_VERSION:-14.10-alpine}
+    environment:
+      - POSTGRES_LOGGING=true
+      - POSTGRES_DB_FILE=/run/secrets/postgres_db
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password
+      - POSTGRES_USER_FILE=/run/secrets/postgres_user
+    ports:
+      - ${POSTGRES_PORT:-5432}:${POSTGRES_PORT:-5432}
+    command: -p ${POSTGRES_PORT:-5432}
     secrets:
-      postgres_db:
-        file: ./placeholder-secrets/postgres_db
-      postgres_password:
-        file: ./placeholder-secrets/postgres_password
-      postgres_user:
-        file: ./placeholder-secrets/postgres_user
-
+      - postgres_db
+      - postgres_password
+      - postgres_user
+    shm_size: '2gb'
     volumes:
-      db-sync-data:
-      node-db:
-      node-ipc:
-      postgres14-data:
-      cardano-bin:
-      nix-store:
+      - postgres14-data:/var/lib/postgresql/data
+    restart: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "10"
+
+  cardano-node:
+    image: ghcr.io/intersectmbo/cardano-node:${CARDANO_NODE_VERSION:-9.1.1}
+    environment:
+      - NETWORK=${NETWORK:-mainnet}
+    volumes:
+      - node-ipc:/ipc
+      - node-db:/node/db
+      - ./config/network/${NETWORK:-mainnet}:/config
+      - cardano-bin:/usr/local/bin
+      - nix-store:/nix/store
+    entrypoint: cardano-node run --database-path /node/db --socket-path /ipc/node.socket --topology /config/cardano-node/topology.json --config /config/cardano-node/config.json
+    
+  ogmios:
+    image: cardanosolutions/ogmios:${OGMIOS_VERSION:-v6.7.0}
+    command:
+      - --host
+      - 0.0.0.0
+      - --node-socket
+      - /ipc/node.socket
+      - --node-config
+      - /config/cardano-node/config.json
+      - --log-level-websocket
+      - error
+    volumes:
+      - node-ipc:/ipc
+      - ./config/network/${NETWORK:-mainnet}:/config
+    ports:
+      - ${OGMIOS_PORT:-1337}:1337
+    restart: on-failure
+
+  cardano-db-sync:
+    platform: linux/x86_64
+    image: ghcr.io/intersectmbo/cardano-db-sync:${CARDANO_DB_SYNC_VERSION:-13.4.0.0}
+    command: [
+      "--config", "/config/cardano-db-sync/config.json",
+      "--socket-path", "/node-ipc/node.socket"
+    ]
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - RESTORE_SNAPSHOT=${RESTORE_SNAPSHOT:-}
+      - RESTORE_RECREATE_DB=N
+    depends_on:
+      - cardano-node
+      - postgres
+    secrets:
+      - postgres_password
+      - postgres_user
+      - postgres_db
+    volumes:
+      - ./config/network/${NETWORK:-mainnet}:/config
+      - db-sync-data:/var/lib/cexplorer
+      - node-ipc:/node-ipc
+    restart: on-failure
+    stop_signal: SIGINT
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "10"
+
+  hasura:
+    build:
+      context: ./packages/api-cardano-db-hasura/hasura
+    image: cardanofoundation/cardano-graphql-hasura:${CARDANO_GRAPHQL_VERSION:-8.2.2}
+    ports:
+      - ${HASURA_PORT:-8090}:8080
+    depends_on:
+      - "postgres"
+    restart: on-failure
+    environment:
+      - HASURA_GRAPHQL_ENABLE_CONSOLE=true
+      - HASURA_GRAPHQL_CORS_DOMAIN=http://localhost:9695
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+    secrets:
+      - postgres_db
+      - postgres_password
+      - postgres_user
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "10"
+
+  background:
+    build:
+      context: .
+      target: background
+    image: cardanofoundation/cardano-graphql-background:${CARDANO_GRAPHQL_VERSION:-8.2.2}-${NETWORK:-mainnet}
+    depends_on:
+      - "hasura"
+      - "postgres"
+    environment:
+      - LOGGER_MIN_SEVERITY=${LOGGER_MIN_SEVERITY:-info}
+      - METADATA_SERVER_URI=${METADATA_SERVER_URI:-http://token-metadata-registry:${TOKEN_REGISTRY_PORT:-8080}}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - CHAIN_FOLLOWER_START_SLOT=${CHAIN_FOLLOWER_START_SLOT:-0}
+      - CHAIN_FOLLOWER_START_ID=${CHAIN_FOLLOWER_START_ID:-}
+    restart: on-failure
+    secrets:
+      - postgres_db
+      - postgres_password
+      - postgres_user
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "10"
+
+  server:
+    platform: linux/x86_64
+    build:
+      args:
+        - NETWORK=${NETWORK:-mainnet}
+      context: .
+      target: server
+    image: cardanofoundation/cardano-graphql-server:${CARDANO_GRAPHQL_VERSION:-8.2.2}-${NETWORK:-mainnet}
+    environment:
+      - ALLOW_INTROSPECTION=true
+      - CACHE_ENABLED=true
+      - LOGGER_MIN_SEVERITY=${LOGGER_MIN_SEVERITY:-info}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+    expose:
+      - ${API_PORT:-3100}
+    ports:
+      - ${API_PORT:-3100}:3100
+    restart: on-failure
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "10"
+
+  token-metadata-registry:
+    build:
+      context: .
+      target: token-registry
+    ports:
+      - ${TOKEN_REGISTRY_PORT:-8080}:8080
+    environment:
+      - TOKEN_METADATA_SYNC_JOB=true
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_HOST=postgres
+      - DB_SCHEMA=tokenregistry
+      - NETWORK=${NETWORK:-mainnet}
+    secrets:
+      - postgres_db
+      - postgres_password
+      - postgres_user
+    restart: on-failure
+    depends_on:
+      - postgres
+
+  cardano-rosetta:
+    build:
+      context: ./cardano-rosetta/
+      dockerfile: Dockerfile
+    entrypoint: [
+        "node", "dist/src/server/index.js"
+    ]
+    environment:
+      - NETWORK=${NETWORK:-mainnet}
+      - CARDANO_NODE_SOCKET_PATH=/ipc/node.socket
+      - DB_CONNECTION_STRING=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT}/${POSTGRES_DB}
+      - GENESIS_SHELLEY_PATH=/config/genesis/shelley.json
+      - LOGGER_LEVEL=${LOGGER_MIN_SEVERITY:-info}
+      - PORT=${ROSETTA_PORT:-8077}
+      - TOPOLOGY_FILE_PATH=/config/cardano-node/topology.json
+      - CARDANO_CLI_PATH=/usr/local/bin/cardano-cli
+      - CARDANO_NODE_PATH=/usr/local/bin/cardano-node
+      - BIND_ADDRESS=0.0.0.0
+      - CARDANO_NETWORK=${NETWORK:-mainnet}
+      - DEFAULT_RELATIVE_TTL=1000
+      - CACHE_TTL=300
+      - PAGE_SIZE=100
+      - OGMIOS_HOST=localhost
+      - OGMIOS_PORT=${OGMIOS_PORT:-1337}
+      - DEFAULT_POOL_DEPOSIT=500000000
+      - DEFAULT_KEY_DEPOSIT=2000000
+    secrets:
+      - postgres_password
+      - postgres_user
+      - postgres_db
+    volumes:
+      - node-ipc:/ipc
+      - ./cardano-rosetta/config/network/${NETWORK:-mainnet}:/config
+      - cardano-bin:/usr/local/bin
+      - nix-store:/nix/store
+    ports:
+      - ${ROSETTA_PORT:-8077}:8077
+    depends_on:
+      - cardano-node
+      - cardano-db-sync
+    restart: on-failure
+
+secrets:
+  postgres_db:
+    file: ./placeholder-secrets/postgres_db
+  postgres_password:
+    file: ./placeholder-secrets/postgres_password
+  postgres_user:
+    file: ./placeholder-secrets/postgres_user
+
+volumes:
+  db-sync-data:
+  node-db:
+  node-ipc:
+  postgres14-data:
+  cardano-bin:
+  nix-store:
    ```
 </details>
 
