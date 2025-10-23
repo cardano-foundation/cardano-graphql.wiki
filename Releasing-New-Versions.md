@@ -1,9 +1,10 @@
 ## Preparation
 1. Update the change log with meaningful descriptions, and links to PRs where appropriate
 2. `./scripts/bump_version.sh {SemVerType}` See [SemVer](https://semver.org/) compliant types.
-3. If applicable, push the new branch and merge into `master` via a PR.
-4. If a new major version or feature release, branch from `master` with the format `{MAJOR_VERSION}-{MINOR_VERSION}-stable`. If releasing a patch, cherry-pick commits onto the existing branch.
-5. Create a new release thread to initiate the QA and release.
+3. Update typescript dependencies for the new release.
+4. If applicable, push the new branch and merge into `master` via a PR.
+5. If a new major version or feature release, branch from `master` with the format `{MAJOR_VERSION}-{MINOR_VERSION}-stable`. If releasing a patch, cherry-pick commits onto the existing branch.
+6. Create a new release thread to initiate the QA and release.
 
 ## QA
 1. Request the release candidate be deployed to the `shelley_qa` network Cardano Explorer instance for smoke testing the upgrade process. This may require coordination with a new version of the `cardano-explorer-app`, and should be specify in the request to the IOG SRE, informed by the development engineer in the release thread.
